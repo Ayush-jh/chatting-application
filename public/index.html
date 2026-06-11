@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akj room chat</title>
+   <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+<div class="chat-container">
+    <div class="chat-header">
+        <div class="title-section">
+            <span class="chat-title">AKJ chatting Application</span>
+            <span class="room-info" id="roomIdDisplay">no room</span>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button class="icon-btn" id="createRoomBtn">➕ New Server</button>
+            <button class="icon-btn" id="joinRoomBtn">🔗 Join Server</button>
+            <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+        </div>
+    </div>
+
+    <div class="users-row">
+        <div class="users-list" id="usersList">—</div>
+    </div>
+
+    <div class="messages-area" id="messagesContainer">
+        <div class="system-message">🌸 Create or join a server to start chatting</div>
+    </div>
+
+    <div class="typing-status" id="typingIndicator"></div>
+
+    <div class="input-row">
+        <input type="text" id="messageInput" placeholder="Type a message..." disabled>
+        <button id="sendBtn" disabled>Send</button>
+    </div>
+</div>
+
+<!-- Modal for create/join -->
+<div id="modal" class="modal hidden">
+    <div class="modal-card">
+        <h3 id="modalTitle">Create Server</h3>
+        <input type="text" id="modalUsername" placeholder="Your username" autocomplete="off">
+        <input type="text" id="modalRoomId" placeholder="Room ID (only for join)" style="display:none">
+        <input type="password" id="modalPassword" placeholder="Password">
+        <button id="modalConfirm">Create</button>
+        <button id="modalCancel">Cancel</button>
+    </div>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
