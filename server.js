@@ -36,7 +36,7 @@ io.on('connection', (socket) => {
   let currentRoomId = null;
   let currentUsername = null;
 
-  // Create a new room
+ 
   socket.on('create room', ({ username, password }, callback) => {
     if (!username || !password) {
       return callback({ success: false, error: 'Username and password required' });
@@ -60,7 +60,6 @@ io.on('connection', (socket) => {
     broadcastUserList(roomId, rooms.get(roomId));
   });
 
-  // Join an existing room
   socket.on('join room', ({ username, roomId, password }, callback) => {
     if (!username || !roomId || !password) {
       return callback({ success: false, error: 'All fields required' });
@@ -72,7 +71,7 @@ io.on('connection', (socket) => {
     if (!room) return callback({ success: false, error: 'Room not found' });
     if (room.password !== password) return callback({ success: false, error: 'Wrong password' });
 
-    // Leave previous room if any
+
     if (currentRoomId) {
       const oldRoom = rooms.get(currentRoomId);
       if (oldRoom) {
@@ -97,7 +96,6 @@ io.on('connection', (socket) => {
     broadcastUserList(roomId, room);
   });
 
-  // Handle chat message
   socket.on('chat message', (text) => {
     if (!currentRoomId || !currentUsername) return;
     if (typeof text !== 'string') return;
@@ -119,7 +117,7 @@ io.on('connection', (socket) => {
     io.to(currentRoomId).emit('new message', messageObj);
   });
 
-  // Typing indicator
+
   socket.on('typing', (isTyping) => {
     if (!currentRoomId || !currentUsername) return;
     const room = rooms.get(currentRoomId);
@@ -135,7 +133,7 @@ io.on('connection', (socket) => {
     io.to(currentRoomId).emit('user typing', typingUsers);
   });
 
-  // Handle disconnect
+
   socket.on('disconnect', () => {
     if (currentRoomId && currentUsername) {
       const room = rooms.get(currentRoomId);
