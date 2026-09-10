@@ -22,12 +22,12 @@ function getUserList(room) {
   return Object.values(room.users);
 }
 
-// Helper: broadcast user list to a room
+
 function broadcastUserList(roomId, room) {
   io.to(roomId).emit('user list', getUserList(room));
 }
 
-// Helper: broadcast system message
+
 function systemMessage(roomId, text) {
   io.to(roomId).emit('system message', text);
 }
